@@ -191,7 +191,7 @@ export default defineConfig(async ({ mode }) => {
               category: 'Artificial Intelligence',
               description: 'Turn any YouTube video, playlist, or PDF into structured courses with editable notes, explanation-first quizzes, spaced-repetition flashcards, and an AI Tutor.',
               theme: 'Sage Teal + Cyan',
-              logo_url: '',
+              logo_url: '/images/aevrox-logo.jpg',
               status: 'active',
               facebook_url: '',
               instagram_url: '',
