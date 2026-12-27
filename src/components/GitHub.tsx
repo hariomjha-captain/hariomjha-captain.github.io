@@ -66,7 +66,7 @@ export default function GitHub({ username }: { username: string }) {
         {info.activity && <div className="activity"><p>Recent public events · 28 days</p><div>{Array.from({ length: 28 }, (_, i) => {
           const date = new Date(info.asOf - (27 - i) * 86400000).toISOString().slice(0, 10)
           const count = info.activity?.[date] || 0
-          return <span key={date} title={`${date}: ${count} public events`} aria-label={`${date}: ${count} public events`} style={{ background: count ? `rgba(182,202,200,${Math.min(0.88, .22 + count * .14)})` : undefined }} />
+          return <span key={date} title={`${date}: ${count} public events`} aria-label={`${date}: ${count} public events`} style={{ background: count ? `rgba(219,213,112,${Math.min(0.95, .28 + count * .18)})` : undefined }} />
         })}</div><small>Based on GitHub’s public events feed, not a full contribution history.</small></div>}
       </>}
     </div>
