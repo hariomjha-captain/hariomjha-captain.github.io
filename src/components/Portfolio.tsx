@@ -51,7 +51,10 @@ function Site({ data }: { data: PortfolioData }) {
         const ctx = gsap.context(() => {
           document.querySelectorAll<HTMLElement>('[data-reveal]').forEach(el => {
             if (el.getBoundingClientRect().top < innerHeight) return
-            gsap.from(el, { duration: .78, opacity: .05, y: 25, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 96%', once: true } })
+            gsap.from(el, { duration: .72, opacity: 0, y: 28, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: { trigger: el, start: 'top 92%', once: true } })
+          })
+          document.querySelectorAll<HTMLElement>('main > section:not(.hero)').forEach(sec => {
+            gsap.fromTo(sec, { '--rule-scale': 0 }, { '--rule-scale': 1, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: sec, start: 'top 88%', once: true } })
           })
           gsap.fromTo('.timeline-progress', { scaleY: 0 }, { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 80%', end: 'bottom 45%', scrub: .4 } })
         })
