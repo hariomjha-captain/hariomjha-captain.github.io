@@ -52,12 +52,15 @@ const symbols: Record<string, typeof Box> = { layers: Layers3, monitor: Monitor,
 export function Services({ services, discuss }: { services: Service[]; discuss: Discuss }) {
   const [service, setService] = useState<Service | null>(null)
   if (!services.length) return null
-  return <section id="services" className="section"><div className="shell">
-    <Title eyebrow="Services" accent="Build.">What I Can</Title>
+  return <section id="services" className="section" data-nav="services"><div className="shell">
+    <Title eyebrow="Services · For Clients" accent="Build.">What I Can</Title>
+    <p className="aevrox-description" style={{ maxWidth: '640px', marginTop: '-16px', marginBottom: '36px' }} data-reveal>
+      Available for freelance and custom projects — explore what I can build for you and click any service to discuss your idea.
+    </p>
     <div className="service-grid">{services.map(item => {
       const Symbol = symbols[item.icon] || Box
-      return <article key={item.id} className="service-card" data-reveal><Symbol className="service-icon" strokeWidth={1.45}/><h3>{item.title}</h3><p>{item.description}</p><button className="text-link" onClick={() => setService(item)}>Learn More <ArrowUpRight size={17} /></button></article>
+      return <article key={item.id} className="service-card" data-reveal><Symbol className="service-icon" strokeWidth={1.45}/><h3>{item.title}</h3><p>{item.description}</p><button className="text-link" onClick={() => setService(item)}>View details <ArrowUpRight size={17} /></button></article>
     })}</div>
-    {service && <Modal label={service.title} onClose={() => setService(null)}><div className="modal-content detail"><div className="eyebrow">Services</div><h2>{service.title}</h2><p className="lead">{service.description}</p><p>{service.detail}</p><button className="pill gold" onClick={() => { setService(null); discuss(`Project enquiry: ${service.title}`) }}>Discuss a project <ArrowUpRight size={18} /></button></div></Modal>}
+    {service && <Modal label={service.title} onClose={() => setService(null)}><div className="modal-content detail"><div className="eyebrow">Services · Client Enquiry</div><h2>{service.title}</h2><p className="lead">{service.description}</p><p>{service.detail}</p><button className="pill gold" onClick={() => { setService(null); discuss(`Project enquiry: ${service.title}`) }}>Start a project <ArrowUpRight size={18} /></button></div></Modal>}
   </div></section>
 }

@@ -6,7 +6,7 @@ import type { ConnectionProps, Profile } from '../lib/types'
 
 function NavLinks({ active, close }: { active: string; close: () => void }) {
   const link = (name: string) => <a href={'#' + name.toLowerCase()} aria-label={name} onClick={close} aria-current={active === name.toLowerCase() ? 'location' : undefined}>{name}</a>
-  return <>{link('Home')}{link('About')}{link('Skills')}{link('Experience')}{link('Contact')}</>
+  return <>{link('Home')}{link('About')}{link('Skills')}{link('Services')}{link('Experience')}{link('Contact')}</>
 }
 export function Navigation({ active, profile }: { active: string; profile: Profile }) {
   const [open, setOpen] = useState(false)
